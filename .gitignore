@@ -1,0 +1,28 @@
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Uploaded documents
+data/documents/
+
+# Vector database (for Day 2)
+data/chroma/
+
+# Frontend dependencies (for Day 6)
+node_modules/
+dist/
+
+# IDE files
+.vscode/
+.idea/
+
+# Logs
+*.log

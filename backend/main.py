@@ -1,0 +1,60 @@
+
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, HTTPException
+from sqlalchemy import text
+
+from backend.database.connection import Base, engine
+from backend.database import models
+
+from backend.api import datasets , documents
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+
+    Base.metadata.create_all(bind=engine)
+
+    yield
+
+
+app = FastAPI(
+    title="RAGBench API",
+    description="RAG Evaluation and Benchmarking Platform",
+    version="1.0.0",
+    lifespan=lifespan
+)
+
+
+# Register dataset APIs
+
+app.include_router(datasets.router)
+app.include_router(documents.router)
+
+@app.get("/")
+def home():
+
+    return {
+        "message": "Welcome to RAGBench API",
+        "documentation": "/docs"
+    }
+
+
+@app.get("/health")
+def health_check():
+
+    try:
+        with engine.connect() as connection:
+            connection.execute(text("SELECT 1"))
+
+    except Exception:
+        raise HTTPException(
+            status_code=503,
+            detail="Database unavailable"
+        )
+
+    return {
+        "status": "healthy",
+        "database": "connected",
+        "service": "RAGBench"
+    }

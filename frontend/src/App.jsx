@@ -8,9 +8,15 @@ import {
 import DashboardLayout from "./layouts/DashboardLayout";
 import Overview from "./pages/Overview";
 import Placeholder from "./pages/Placeholder";
-
+import Documents from "./pages/Documents";
+import Datasets from "./pages/Datasets";
+import Playground from "./pages/Playground";
+import Experiments from "./pages/Experiments";
+import Compare from "./pages/Compare";
 function App() {
+
   return (
+
     <BrowserRouter>
 
       <Routes>
@@ -24,53 +30,28 @@ function App() {
 
           <Route
             path="documents"
-            element={
-              <Placeholder
-                title="Documents"
-                description="Upload and manage your PDF documents."
-              />
-            }
+            element={<Documents />}
           />
 
           <Route
             path="datasets"
-            element={
-              <Placeholder
-                title="Datasets"
-                description="Create and manage evaluation datasets."
-              />
-            }
+            element={<Datasets />}
           />
 
           <Route
             path="playground"
-            element={
-              <Placeholder
-                title="RAG Playground"
-                description="Ask questions and test retrieval strategies."
-              />
-            }
+            element={<Playground />}
           />
 
           <Route
-            path="experiments"
-            element={
-              <Placeholder
-                title="Experiments"
-                description="Run and monitor RAG evaluation experiments."
-              />
-            }
-          />
+  path="experiments"
+  element={<Experiments />}
+/>
 
           <Route
-            path="compare"
-            element={
-              <Placeholder
-                title="Compare Experiments"
-                description="Compare retrieval strategies and evaluation metrics."
-              />
-            }
-          />
+  path="compare"
+  element={<Compare />}
+/>
 
           <Route
             path="settings"
@@ -92,7 +73,9 @@ function App() {
       </Routes>
 
     </BrowserRouter>
+
   );
+
 }
 
 export default App;

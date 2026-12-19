@@ -1,3 +1,5 @@
+import { lazy, Suspense } from "react";
+
 import {
   BrowserRouter,
   Routes,
@@ -6,13 +8,45 @@ import {
 } from "react-router-dom";
 
 import DashboardLayout from "./layouts/DashboardLayout";
-import Overview from "./pages/Overview";
-import Placeholder from "./pages/Placeholder";
-import Documents from "./pages/Documents";
-import Datasets from "./pages/Datasets";
-import Playground from "./pages/Playground";
-import Experiments from "./pages/Experiments";
-import Compare from "./pages/Compare";
+
+import PageLoader from "./components/PageLoader";
+
+
+// Lazy-loaded pages
+
+const Overview = lazy(() =>
+  import("./pages/Overview")
+);
+
+const Documents = lazy(() =>
+  import("./pages/Documents")
+);
+
+const Datasets = lazy(() =>
+  import("./pages/Datasets")
+);
+
+const Playground = lazy(() =>
+  import("./pages/Playground")
+);
+
+const Experiments = lazy(() =>
+  import("./pages/Experiments")
+);
+
+const Compare = lazy(() =>
+  import("./pages/Compare")
+);
+
+const Analytics = lazy(() =>
+  import("./pages/Analytics")
+);
+
+const Placeholder = lazy(() =>
+  import("./pages/Placeholder")
+);
+
+
 function App() {
 
   return (
@@ -25,41 +59,76 @@ function App() {
 
           <Route
             index
-            element={<Overview />}
+            element={
+              <Suspense fallback={<PageLoader />}>
+                <Overview />
+              </Suspense>
+            }
           />
 
           <Route
             path="documents"
-            element={<Documents />}
+            element={
+              <Suspense fallback={<PageLoader />}>
+                <Documents />
+              </Suspense>
+            }
           />
 
           <Route
             path="datasets"
-            element={<Datasets />}
+            element={
+              <Suspense fallback={<PageLoader />}>
+                <Datasets />
+              </Suspense>
+            }
           />
 
           <Route
             path="playground"
-            element={<Playground />}
+            element={
+              <Suspense fallback={<PageLoader />}>
+                <Playground />
+              </Suspense>
+            }
           />
 
           <Route
-  path="experiments"
-  element={<Experiments />}
-/>
+            path="experiments"
+            element={
+              <Suspense fallback={<PageLoader />}>
+                <Experiments />
+              </Suspense>
+            }
+          />
 
           <Route
-  path="compare"
-  element={<Compare />}
-/>
+            path="compare"
+            element={
+              <Suspense fallback={<PageLoader />}>
+                <Compare />
+              </Suspense>
+            }
+          />
+
+          <Route
+            path="analytics"
+            element={
+              <Suspense fallback={<PageLoader />}>
+                <Analytics />
+              </Suspense>
+            }
+          />
 
           <Route
             path="settings"
             element={
-              <Placeholder
-                title="Settings"
-                description="Manage your RAGBench configuration."
-              />
+              <Suspense fallback={<PageLoader />}>
+                <Placeholder
+                  title="Settings"
+                  description="Manage your RAGBench configuration."
+                />
+              </Suspense>
             }
           />
 

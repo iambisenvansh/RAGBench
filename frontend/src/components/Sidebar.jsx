@@ -6,10 +6,12 @@ import {
   MessageSquare,
   FlaskConical,
   ChartBar,
+  ChartNoAxesCombined,
   Settings
 } from "lucide-react";
 
 import { NavLink } from "react-router-dom";
+
 
 const navigation = [
   {
@@ -41,6 +43,11 @@ const navigation = [
     name: "Compare",
     path: "/compare",
     icon: ChartBar
+  },
+  {
+    name: "Analytics",
+    path: "/analytics",
+    icon: ChartNoAxesCombined
   },
   {
     name: "Settings",

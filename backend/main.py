@@ -8,6 +8,10 @@ from backend.database.connection import Base, engine
 from backend.database import models
 
 from backend.api import datasets , documents
+from backend.api import rag
+from backend.api import evaluation
+from backend.api import experiments
+from fastapi.middleware.cors import CORSMiddleware
 
 
 @asynccontextmanager
@@ -25,11 +29,30 @@ app = FastAPI(
     lifespan=lifespan
 )
 
+# ==========================================
+# CORS CONFIGURATION
+# ==========================================
+
+origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173"
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"]
+)
 
 # Register dataset APIs
 
 app.include_router(datasets.router)
 app.include_router(documents.router)
+app.include_router(rag.router)
+app.include_router(evaluation.router)
+app.include_router(experiments.router)
 
 @app.get("/")
 def home():

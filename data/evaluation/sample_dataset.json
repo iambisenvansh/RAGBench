@@ -1,0 +1,31 @@
+
+[
+    {
+        "id": 1,
+        "document_id": 2,
+        "question": "What is the candidate's CGPA?",
+        "expected_answer": "8.06",
+        "relevant_chunk_indices": [0]
+    },
+    {
+        "id": 2,
+        "document_id": 2,
+        "question": "What is the candidate's expected graduation year?",
+        "expected_answer": "2027",
+        "relevant_chunk_indices": [0]
+    },
+    {
+        "id": 3,
+        "document_id": 2,
+        "question": "What is the candidate's Class XII percentage?",
+        "expected_answer": "88.17%",
+        "relevant_chunk_indices": [0]
+    },
+    {
+        "id": 4,
+        "document_id": 2,
+        "question": "What is the candidate's Class X percentage?",
+        "expected_answer": "91.40%",
+        "relevant_chunk_indices": [0]
+    }
+]
